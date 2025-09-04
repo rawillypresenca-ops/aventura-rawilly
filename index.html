@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura de Rawilly</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    .cena {
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Aventura de Rawilly Valdevino de Souza</h1>
+  <div class="cena" id="cena">Você está no início da sua aventura. Escolha um caminho:</div>
+  <div id="botoes">
+    <button onclick="caminho1()">Caminho da Floresta</button>
+    <button onclick="caminho2()">Caminho da Montanha</button>
+  </div>
+
+  <script>
+    function caminho1() {
+      document.getElementById('cena').innerText = "Você entrou na floresta e encontrou um rio. O que faz?";
+      document.getElementById('botoes').innerHTML = `
+        <button onclick="decisao1()">Tentar atravessar o rio</button>
+        <button onclick="decisao2()">Seguir pela margem</button>
+      `;
+    }
+
+    function caminho2() {
+      document.getElementById('cena').innerText = "Você subiu a montanha e viu uma caverna misteriosa. O que faz?";
+      document.getElementById('botoes').innerHTML = `
+        <button onclick="decisao3()">Entrar na caverna</button>
+        <button onclick="decisao4()">Contornar a montanha</button>
+      `;
+    }
+
+    function decisao1() {
+      document.getElementById('cena').innerText = "Você tentou atravessar o rio, mas a correnteza te puxou! Fim de aventura.";
+      document.getElementById('botoes').innerHTML = `<button onclick="reiniciar()">Recomeçar</button>`;
+    }
+
+    function decisao2() {
+      document.getElementById('cena').innerText = "Você seguiu pela margem e encontrou um tesouro escondido! Parabéns!";
+      document.getElementById('botoes').innerHTML = `<button onclick="reiniciar()">Recomeçar</button>`;
+    }
+
+    function decisao3() {
+      document.getElementById('cena').innerText = "Dentro da caverna, você encontrou um dragão adormecido. Fim de aventura!";
+      document.getElementById('botoes').innerHTML = `<button onclick="reiniciar()">Recomeçar</button>`;
+    }
+
+    function decisao4() {
+      document.getElementById('cena').innerText = "Você contornou a montanha e descobriu uma vila secreta cheia de riquezas!";
+      document.getElementById('botoes').innerHTML = `<button onclick="reiniciar()">Recomeçar</button>`;
+    }
+
+    function reiniciar() {
+      document.getElementById('cena').innerText = "Você está no início da sua aventura. Escolha um caminho:";
+      document.getElementById('botoes').innerHTML = `
+        <button onclick="caminho1()">Caminho da Floresta</button>
+        <button onclick="caminho2()">Caminho da Montanha</button>
+      `;
+    }
+  </script>
+</body>
+</html>
